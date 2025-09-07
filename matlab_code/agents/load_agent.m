@@ -44,6 +44,11 @@ switch agent_id
         % test the old agent. it not tests parameters.
         agent = agent_00_oldy(observationInfo, actionInfo);
 
+    case "td3"
+        % test the td3 agent. it not tests parameters.
+        agent = agentTd3(observationInfo, actionInfo);
+
+
     otherwise
         disp(param_name)
         disp(param_value)

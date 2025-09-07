@@ -148,8 +148,8 @@ classdef Env < rl.env.MATLABEnvironment
             ObservationInfo = Env.defineObservationInfo();
 
             % Initialize Action settings
-            % ActionInfo = Env.defineActionInfo();
-            ActionInfo = Env.defineActionDiscreteInfo();
+             ActionInfo = Env.defineActionInfo();
+            %ActionInfo = Env.defineActionDiscreteInfo();
 
             % The following line implements built-in functions of RL env
             this = this@rl.env.MATLABEnvironment(...
@@ -293,10 +293,10 @@ classdef Env < rl.env.MATLABEnvironment
 
         obsInfo = defineObservationInfo()
 
-        actionInfo = defineActionDiscreteInfo()
+        %actionInfo = defineActionDiscreteInfo()
 
         %--- continous version
-        % actionInfo = defineActionInfo()
+         actionInfo = defineActionInfo()
     end
 end
 % More properties at: AbortSet, Abstract, Access, Dependent, GetAccess, ...

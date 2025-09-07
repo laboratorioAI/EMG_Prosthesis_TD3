@@ -31,7 +31,7 @@ usePrerecorded = true;
 %% Agent
 %- creating agent
 observationInfo = Env.defineObservationInfo();
-actionInfo = Env.defineActionDiscreteInfo();
+actionInfo = Env.defineActionInfo();
 
 [agent, name] = cMomen2_createAgent(observationInfo, actionInfo);
 

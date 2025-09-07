@@ -69,8 +69,8 @@ params.verbose = true;  % print every statement verbose
 % when ``run_training`` is true, the environment trains the agent.
 % when false, only uses the agent (simulation aka evaluation). Some configs
 % are defined depending on the value of ``run_training``.
-% params.run_training = true;
- params.run_training = false;
+ params.run_training = true;
+% params.run_training = false;
 
 
 % --- sim options
@@ -145,8 +145,8 @@ if params.usePrerecorded
 
     % params.dataset = "jona_2022"; % it can be a single name
     % everybody together
-     params.dataset = {"BLANCA", "CECILIA", "DENIS", "EMILIA", "GABI", "GABRIEL", "IVANNA", "JOE", "JONATHAN", "KHAROL", "MATEO", "SANDRA"}; % or a cell of names.
-    % params.dataset = "DENIS";
+    % params.dataset = {"BLANCA", "CECILIA", "DENIS", "EMILIA", "GABI", "GABRIEL", "IVANNA", "JOE", "JONATHAN", "KHAROL", "MATEO", "SANDRA"}; % or a cell of names.
+     params.dataset = "DENIS";
     % params.dataset = "GABRIEL";
     % params.dataset = "MATEO";
     % params.dataset = "EMILIA";
@@ -194,7 +194,7 @@ params.flagSaveTraining = true;
 % params.flagSaveTraining = false;
 
 % saving agent progress locally as backup, not in onedrive for overhead.
-params.agents_directory = @(agent_id, variant)(fullfile("D:\", ...
+params.agents_directory = @(agent_id, variant)(fullfile("C:\Tesis Denis\", ...
     "trainedAgentsProtesisTest", agent_id, variant, ...
     string(datetime("now","Format", "yy-MM-dd HH m s"))));
 
@@ -221,6 +221,14 @@ params.encoder2state_scale = @(x) x./[26500 11500 8500 9000]'; % used to norm st
 %   * flexion of the reduced glove
 % scale factor must be row vector
 params.flexJoined_scale = @(x) x./[4092 2046 1023 2046];
+
+
+
+%% Action Space Limits
+% Límites para acciones continuas (para TD3)
+params.minAction = -1 * ones(4,1); % Vector columna de -1s para cada motor
+params.maxAction = ones(4,1);      % Vector columna de 1s para cada motor
+
 
 
 %% Environment

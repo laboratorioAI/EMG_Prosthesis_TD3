@@ -58,7 +58,7 @@ hardware = definitions();
 if configs.newTraining
     %- creating agent
     observationInfo = Env.defineObservationInfo();
-    actionInfo = Env.defineActionDiscreteInfo();
+    actionInfo = Env.defineActionInfo();
 
     agent = load_agent(observationInfo, actionInfo, ...
         agent_id, param_name, param_value);

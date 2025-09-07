@@ -22,7 +22,13 @@ function [observation, reward, isDone, loggedSignals] = step(this, action)
     
     % Ensure action has the correct dimensions
     expectedActionSize = size(this.actionLog, 2);
-    if size(action, 2) ~= expectedActionSize
+    disp(expectedActionSize); 
+    disp(class(expectedActionSize));
+    
+    disp(size(action)); 
+    disp(class(action));
+    disp(size(action, 1));
+    if size(action, 1) ~= expectedActionSize
         error('The action size does not match the actionLog size');
     end
 
@@ -44,7 +50,11 @@ function [observation, reward, isDone, loggedSignals] = step(this, action)
     %% applying action
     drawnow
     completed = this.prosthesis.sendAllSpeed(...
-        action(1), action(2), action(3), action(4));
+        action(1), action(2), action(3),+ action(4));
+    disp(action(1));
+    disp(action(2));
+    disp(action(3));
+    disp(action(4));
 
     assert(completed, 'ERROR during sending speed to controller')
 

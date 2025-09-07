@@ -76,8 +76,8 @@ end
 
 % ------ defaults
 % from 0-31 does not move. From 32 64, first spped, 65 to 96 2nd, etc.
-SIM_SPEEDS = [0 64 96 128 160 192 224 256] - 1;
-speeds_txt = ["" "sp_3F" "sp_5F" "sp_7F" "sp_9F" "sp_BF" "sp_DF" "sp_FF"];
+SIM_SPEEDS = [0 64 96 128 160 192 224 256] ;
+speeds_txt = ["sp_zeroF" "sp_3F" "sp_5F" "sp_7F" "sp_9F" "sp_BF" "sp_DF" "sp_FF"];
 
 %--
 if sign(speed) > 0
@@ -88,14 +88,17 @@ else
     t_i = repmat(pos, n_points, 1); % at zero remains in the same position
     return
 end
+disp("Velocidaddddd")
+disp(speed);
 sp = abs(speed);
-
+disp (sp);
 %-- get closest speed
 for i_2 = 2:numel(SIM_SPEEDS)
     % [a sp b]
     b = SIM_SPEEDS(i_2);
     a = SIM_SPEEDS(i_2 - 1);
-
+    disp (a);
+    disp(b);
     if sp <= b
         if sp >= a
             % in the middle
@@ -122,15 +125,27 @@ end
 
 
 %--- getting signal
+disp('---------- Debug valores de velocidad ----------');
+disp(['Valor de sp: ' num2str(sp)]);
+disp('Valores en SIM_SPEEDS:');
+disp(SIM_SPEEDS);
+disp('Resultado de comparación (SIM_SPEEDS == sp):');
+disp(SIM_SPEEDS == sp);
+disp('----------------------------------------------');
+
 sp_txt = speeds_txt(SIM_SPEEDS == sp);
 m_txt = sprintf("m_%d", i);
 
 % extracting
+disp(sp_txt);
+disp(m_txt);
+disp(dir);
 ws = sim_params.(sp_txt).(dir).(m_txt).ws;
 min_l = sim_params.(sp_txt).(dir).(m_txt).min_lim;
 max_l = sim_params.(sp_txt).(dir).(m_txt).max_lim;
 
 y_sat = sat(pos, min_l, max_l);
+
 
 % find init time in curve...
 curve = PATTERN_CURVE.(sp_txt).(dir).(m_txt).avg;

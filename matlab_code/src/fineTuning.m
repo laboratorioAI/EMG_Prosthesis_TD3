@@ -38,7 +38,7 @@ name = 'final_eps0.3_alf1e-5';
 if newTraning
     %- creating agent
     observationInfo = Env.defineObservationInfo();
-    actionInfo = Env.defineActionDiscreteInfo();
+    actionInfo = Env.defineActionInfo();
 
     % [agent, name] = createAgent0(observationInfo, actionInfo); % 0.01 default
     % [agent, name] = createAgent1_5(observationInfo, actionInfo); % 0.001
