@@ -76,14 +76,14 @@ params.verbose = true;  % print every statement verbose
 % --- sim options
 if ~params.run_training
 
-    params.simOpts = rlSimulationOptions('MaxSteps', 5000,... %500 default
+    params.simOpts = rlSimulationOptions('MaxSteps', 2000,... %500 default
         'NumSimulations', 50, ... %default 1
         'StopOnError', 'on', ...%default on
         'UseParallel', false ...%default false
         );
 else
     params.RLtrainingOptions = rlTrainingOptions(...
-        'MaxEpisodes',5000,... % when too many episodes it makes slower creating episode =20000000
+        'MaxEpisodes',2000,... % when too many episodes it makes slower creating episode =20000000
         'MaxStepsPerEpisode', params.maxNumberStepsInEpisodes,...
         'StopTrainingCriteria',"AverageReward",...
         'StopTrainingValue', 600,... % new rewards
@@ -99,7 +99,7 @@ if params.run_training
 
     % true to start a new training, false to continue training from a
     % previous agent.
-     params.newTraining = true;
+    params.newTraining = true;
     % params.newTraining = false;
 else
      params.newTraining = false;
@@ -109,7 +109,7 @@ end
 if ~params.newTraining
 
     params.agentFile = ...
-        "D:\trainedAgentsProtesisDenisFinal\00_oldy\_\24-07-18 08 55 10\Agent5000.mat";
+        "C:\Tesis Denis\trainedAgentsProtesisTest\td3\_\25-09-23 23 54 20\Agent2000.mat";
     params.agent_id = 'best'; % or name
     % params.agentFile = ...
     %     ".\trainedAgents\Agent3.mat";
