@@ -47,7 +47,7 @@ switch agent_id
     case "td3"
         % test the td3 agent. it not tests parameters.
         agent = agentTd3(observationInfo, actionInfo);
-
+    
 
     otherwise
         disp(param_name)

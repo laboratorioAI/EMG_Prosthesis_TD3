@@ -12,18 +12,18 @@ end
 
 opts.k = 25; % factor that balance between distance and action.
 % when it wants to go to the very other direction
-rewards.dirInverse = -3;
+rewards.dirInverse = -1;
 % 1) when it is in a climbable state but it wants to stop
 % 2) must stop but moves in the correct direction
-rewards.wrongStop = -4;
+rewards.wrongStop = -1;
 
-rewards.goodMove = 6;
+rewards.goodMove = 1;
 
-rewards.goodMove2 = 3;
+rewards.goodMove2 = 1;
 
-rewards.inactivityPenalty = -6;
+rewards.inactivityPenalty = -1;
 
-rewards.moveIncentive = 3;
+rewards.moveIncentive = 2;
 
 rewardVector = zeros(1, 4);
 

@@ -69,21 +69,21 @@ params.verbose = true;  % print every statement verbose
 % when ``run_training`` is true, the environment trains the agent.
 % when false, only uses the agent (simulation aka evaluation). Some configs
 % are defined depending on the value of ``run_training``.
- params.run_training = true;
-% params.run_training = false;
+% params.run_training = true;
+ params.run_training = false;
 
 
 % --- sim options
 if ~params.run_training
 
-    params.simOpts = rlSimulationOptions('MaxSteps', 2000,... %500 default
+    params.simOpts = rlSimulationOptions('MaxSteps', 100000,... %500 default
         'NumSimulations', 50, ... %default 1
         'StopOnError', 'on', ...%default on
         'UseParallel', false ...%default false
         );
 else
     params.RLtrainingOptions = rlTrainingOptions(...
-        'MaxEpisodes',2000,... % when too many episodes it makes slower creating episode =20000000
+        'MaxEpisodes',100000,... % when too many episodes it makes slower creating episode =20000000
         'MaxStepsPerEpisode', params.maxNumberStepsInEpisodes,...
         'StopTrainingCriteria',"AverageReward",...
         'StopTrainingValue', 600,... % new rewards
@@ -109,7 +109,7 @@ end
 if ~params.newTraining
 
     params.agentFile = ...
-        "C:\Tesis Denis\trainedAgentsProtesisTest\td3\_\25-09-23 23 54 20\Agent2000.mat";
+        "C:\Tesis Denis\trainedAgentsProtesisTest\td3\_\25-10-16 01 39 45\Agent22400.mat";
     params.agent_id = 'best'; % or name
     % params.agentFile = ...
     %     ".\trainedAgents\Agent3.mat";
@@ -123,12 +123,12 @@ if params.run_training
 
     % when ``usePrerecorded`` true, loads a dataset (EMG and glove).
     % Otherwise uses real devices (EMG y/o glove).
-     params.usePrerecorded = true;
-    % params.usePrerecorded = false;
+    % params.usePrerecorded = true;
+     params.usePrerecorded = false;
 
     % use simulator of the prosthesis
-     params.simMotors = true; % run with simulated objects
-    % params.simMotors = false; % run in hardware/RT
+    % params.simMotors = true; % run with simulated objects
+     params.simMotors = false; % run in hardware/RT
 
     % when not using prerecordings connects and reads the real glove
     % params.connect_glove = false;% for evaluation with glove ref
