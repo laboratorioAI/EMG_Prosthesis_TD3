@@ -6,7 +6,7 @@ function plot_episode(this)
     % to faster training not plot or plot not all episode, skipping any other
     if this.episodeCounter > 1
         % Path to store the graphics
-        saveDir = 'C:\Tesis Denis\trainedAgentsProtesisTest\td3_test_images';
+        saveDir = 'C:\Users\joseg\Documents\Tesis\Test\trainedAgentsProtesisTest\td3_test_images';
         if ~exist(saveDir, 'dir')
             mkdir(saveDir);
         end

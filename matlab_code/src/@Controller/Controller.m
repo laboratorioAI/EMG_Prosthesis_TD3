@@ -52,7 +52,7 @@ classdef Controller < handle
             arguments
                 bluetoothFlag (1,1) logical = false;
                 blName   (1, :) char = 'Prosthesis_EPN_v2';
-                COMport (1, :) char = 'COM5';
+                COMport (1, :) char = 'COM4';
                 baudRate (1, 1) double = 250000;
             end
 
@@ -121,8 +121,28 @@ classdef Controller < handle
                 pwm3 (1,1) double {mustBeInRange(pwm3, -255, 255)}
                 pwm4 (1,1) double {mustBeInRange(pwm4, -255, 255)}
             end
-
+                % # ---- DEBUG: Imprimir valores sin redondear
+            fprintf('[Controller] PWM RAW VALUES:\n');
+            fprintf('  pwm1: %f (isfinite: %d)\n', pwm1, isfinite(pwm1));
+            fprintf('  pwm2: %f (isfinite: %d)\n', pwm2, isfinite(pwm2));
+            fprintf('  pwm3: %f (isfinite: %d)\n', pwm3, isfinite(pwm3));
+            fprintf('  pwm4: %f (isfinite: %d)\n', pwm4, isfinite(pwm4));
             % # ----
+
+             % # ---- Redondear valores
+            pwm1 = round(pwm1);
+            pwm2 = round(pwm2);
+            pwm3 = round(pwm3);
+            pwm4 = round(pwm4);
+
+            % # ---- DEBUG: Imprimir valores DESPUÉS de redondear
+            fprintf('[Controller] ROUNDED PWM VALUES:\n');
+            fprintf('  pwm1: %.0f\n', pwm1);
+            fprintf('  pwm2: %.0f\n', pwm2);
+            fprintf('  pwm3: %.0f\n', pwm3);
+            fprintf('  pwm4: %.0f\n', pwm4);
+
+            
             mt1 = getMotorCode(obj, 1, pwm1);
             mt2 = getMotorCode(obj, 2, pwm2);
             mt3 = getMotorCode(obj, 3, pwm3);

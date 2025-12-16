@@ -138,6 +138,9 @@ else
     % --- evaluation
     simpOpts = configs.simOpts;
     env.log("Starting evaluation!");
+    disp(class(agent));
+    disp(class(env));
+    disp(class(simpOpts));
     trainingInfo = sim(agent, env, simpOpts);
 end
 

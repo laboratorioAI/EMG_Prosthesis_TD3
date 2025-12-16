@@ -70,7 +70,7 @@ params.verbose = true;  % print every statement verbose
 % when false, only uses the agent (simulation aka evaluation). Some configs
 % are defined depending on the value of ``run_training``.
 % params.run_training = true;
- params.run_training = false;
+params.run_training = false;
 
 
 % --- sim options
@@ -109,7 +109,7 @@ end
 if ~params.newTraining
 
     params.agentFile = ...
-        "C:\Tesis Denis\trainedAgentsProtesisTest\td3\_\25-10-16 01 39 45\Agent22400.mat";
+        "C:\Users\joseg\Documents\Tesis\Agent227600.mat";
     params.agent_id = 'best'; % or name
     % params.agentFile = ...
     %     ".\trainedAgents\Agent3.mat";
@@ -123,20 +123,20 @@ if params.run_training
 
     % when ``usePrerecorded`` true, loads a dataset (EMG and glove).
     % Otherwise uses real devices (EMG y/o glove).
-    % params.usePrerecorded = true;
-     params.usePrerecorded = false;
+     params.usePrerecorded = true;
+    % params.usePrerecorded = false;
 
     % use simulator of the prosthesis
     % params.simMotors = true; % run with simulated objects
-     params.simMotors = false; % run in hardware/RT
+     params.simMotors = true; % run in hardware/RT
 
     % when not using prerecordings connects and reads the real glove
-    % params.connect_glove = false;% for evaluation with glove ref
-     params.connect_glove = true; %execute RT, uses shallow fake glove
+     params.connect_glove = false;% for evaluation with glove ref
+    % params.connect_glove = true; %execute RT, uses shallow fake glove
 else
     % --- only applicable in evaluation|sim
-    params.usePrerecorded = true;
-    params.simMotors = true;
+    params.usePrerecorded = false;
+    params.simMotors = false;
     params.connect_glove = false; % not need to be defined in evaluation
 end
 
@@ -145,8 +145,8 @@ if params.usePrerecorded
 
     % params.dataset = "jona_2022"; % it can be a single name
     % everybody together
-    % params.dataset = {"BLANCA", "CECILIA", "DENIS", "EMILIA", "GABI", "GABRIEL", "IVANNA", "JOE", "JONATHAN", "KHAROL", "MATEO", "SANDRA"}; % or a cell of names.
-     params.dataset = "DENIS";
+     params.dataset = {"BLANCA", "CECILIA", "DENIS", "EMILIA", "GABI", "GABRIEL", "IVANNA", "JOE", "JONATHAN", "KHAROL", "MATEO", "SANDRA"}; % or a cell of names.
+    % params.dataset = "DENIS";
     % params.dataset = "GABRIEL";
     % params.dataset = "MATEO";
     % params.dataset = "EMILIA";
@@ -158,7 +158,7 @@ if params.usePrerecorded
 else
 
     % --- Connection devices Prosthesis
-    params.comUNO = "COM5"; % prosthesis device
+    params.comUNO = "COM4"; % prosthesis device
     params.comGlove = "COM3"; % glove
 end
 
@@ -194,7 +194,7 @@ params.flagSaveTraining = true;
 % params.flagSaveTraining = false;
 
 % saving agent progress locally as backup, not in onedrive for overhead.
-params.agents_directory = @(agent_id, variant)(fullfile("C:\Tesis Denis\", ...
+params.agents_directory = @(agent_id, variant)(fullfile("C:\Comprobacion Tesis Denis\Agents", ...
     "trainedAgentsProtesisTest", agent_id, variant, ...
     string(datetime("now","Format", "yy-MM-dd HH m s"))));
 

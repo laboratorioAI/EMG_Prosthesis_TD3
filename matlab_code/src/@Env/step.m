@@ -39,9 +39,9 @@ function [observation, reward, isDone, loggedSignals] = step(this, action)
         % action is clipped
         [reward, rewardVector, action] = this.reward_function(this, action, []);
         fprintf('actionSat=[%2d %2d %2d %2d]\n', action);
-    %else
-        % calculate reward without modifying actions
-    %    [reward, rewardVector] = this.reward_function(this, action);
+    else
+         calculate reward without modifying actions
+        [reward, rewardVector] = this.reward_function(this, action);
     end
 
     this.actionSatLog(this.c, :) = action;
@@ -133,12 +133,20 @@ function [observation, reward, isDone, loggedSignals] = step(this, action)
         % action is not clipped
         reward = this.reward_function(this, action, []);
     end
+    
+        % DEBUG: Verificar rewardVector antes de guardar
+    fprintf('[Step] rewardVector size: [%d %d], class: %s\n', size(rewardVector,1), size(rewardVector,2), class(rewardVector));
+    fprintf('[Step] rewardIndividualLog class: %s\n', class(this.rewardIndividualLog));
+    fprintf('[Step] Trying to store at index: %d\n', this.c);
+    
 
     %% logs
     this.emgLog{this.c} = emg;
     this.encoderAdjustedLog{this.c} = this.adjustEnc;
     this.rewardLog(this.c) = reward;
-    this.rewardIndividualLog{this.c} = rewardVector; % save individual rewards
+    disp(rewardVector)
+    this.rewardIndividualLog{this.c,1} = rewardVector; % save individual rewards % CAMBIO agregado ,1 revisar 
+    
     this.flexConvertedLog{this.c} = this.flexConverted;
 
     %% Check terminal condition
