@@ -76,14 +76,14 @@ params.run_training = false;
 % --- sim options
 if ~params.run_training
 
-    params.simOpts = rlSimulationOptions('MaxSteps', 100000,... %500 default
+    params.simOpts = rlSimulationOptions('MaxSteps', 500,... %500 default
         'NumSimulations', 50, ... %default 1
         'StopOnError', 'on', ...%default on
         'UseParallel', false ...%default false
         );
 else
     params.RLtrainingOptions = rlTrainingOptions(...
-        'MaxEpisodes',100000,... % when too many episodes it makes slower creating episode =20000000
+        'MaxEpisodes',5000,... % when too many episodes it makes slower creating episode =20000000
         'MaxStepsPerEpisode', params.maxNumberStepsInEpisodes,...
         'StopTrainingCriteria',"AverageReward",...
         'StopTrainingValue', 600,... % new rewards
@@ -109,7 +109,7 @@ end
 if ~params.newTraining
 
     params.agentFile = ...
-        "C:\Users\joseg\Documents\Tesis\Agent227600.mat";
+        "C:\Comprobacion Tesis Denis\Agents\trainedAgentsProtesisTest\sac\_\25-12-16 15 34 28\Agent1200.mat";
     params.agent_id = 'best'; % or name
     % params.agentFile = ...
     %     ".\trainedAgents\Agent3.mat";
@@ -135,8 +135,8 @@ if params.run_training
     % params.connect_glove = true; %execute RT, uses shallow fake glove
 else
     % --- only applicable in evaluation|sim
-    params.usePrerecorded = false;
-    params.simMotors = false;
+    params.usePrerecorded = true;
+    params.simMotors = true;
     params.connect_glove = false; % not need to be defined in evaluation
 end
 

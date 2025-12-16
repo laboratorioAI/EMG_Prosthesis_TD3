@@ -47,6 +47,10 @@ switch agent_id
     case "td3"
         % test the td3 agent. it not tests parameters.
         agent = agentTd3(observationInfo, actionInfo);
+
+    case "sac"
+        % test the sac agent. it not tests parameters.
+        agent = rlSac(observationInfo,actionInfo)
     
 
     otherwise
