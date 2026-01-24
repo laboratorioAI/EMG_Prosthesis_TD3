@@ -1,6 +1,6 @@
 # Prosthesis EPN v2
-Code to run the agent that operates the flexible prosthesis EPN v2.
-The agent was trained to imitate the movements open and close of the hand. 
+Code to run the TD3 (Twin Delayed Deep Deterministic Policy Gradient) agent that operates the flexible prosthesis EPN v2.
+The agent was trained to imitate the movements open and close of the hand using reinforcement learning. 
 It uses the Myo Armband and the flexible prosthesis with an Wemos D1 ESPR32.
  
 
@@ -33,18 +33,15 @@ When simulating the motors, but using the Myo armband or viceversa, the program 
 * Set the ``agentFile`` variable and the ``name`` in the script **src/fineTuning.m**, line 34-35 as correspoding to continue training.
 * Run the script **src/fineTuning.m**.
 
-## Evaluation of the random agent
-* Set the number of episodes in ``params.simOpts`` in the file **config/configurables.m**, lines 158-162.
-* Select the random agent corresponding function (such as ``cMomen2_createAgent``) in the script **src/evalRandomAgent.m**, line 34.
-* Run the script **src/evalRandomAgent.m**.
-
-## Evaluation of the trained agent
-Similarly, run the script **src/evalTrainedAgent.m**.
+## Evaluation of the TD3 agent
+* Set the number of episodes in ``params.RLtrainingOptions`` in the file **config/configurables.m**.
+* The trained TD3 agent can be evaluated by running the script **src/evalTrainedAgent.m**.
+* Evaluation generates episode plots comparing prosthesis position vs. glove reference (ground truth).
 
 # Project structure description
-* parameters and configs can be changed in *./config/*.
-* Agent are defined in folder *./agents/*.
-* Trained agents are saved in *./trainedAgents/*.
+* Parameters and configs can be changed in *./config/*.
+* The TD3 agent is defined in *./agents/agentTd3.m*.
+* Trained TD3 agents are saved in *./trainedAgents/*.
 * Main scripts are in the folder *./src/*.
 * Temporal files, datasets and backup are saved in *./data/*.
 * In every folder is a readme with a general description.

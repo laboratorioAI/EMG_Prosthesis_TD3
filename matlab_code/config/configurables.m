@@ -109,7 +109,7 @@ end
 if ~params.newTraining
 
     params.agentFile = ...
-        "C:\Comprobacion Tesis Denis\Agents\trainedAgentsProtesisTest\sac\_\25-12-16 15 34 28\Agent1200.mat";
+        "C:\Users\joseg\Documents\Tesis\Agent341200.mat";
     params.agent_id = 'best'; % or name
     % params.agentFile = ...
     %     ".\trainedAgents\Agent3.mat";

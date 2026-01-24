@@ -41,7 +41,7 @@ cc
 % name = 'cDQN_slower_RT_distanceRewarding';
 %--WTF?
 
-agentFile  = "D:\trainedAgentsProtesis\best\_\24-07-03 14 31 48\Agent100.mat";
+agentFile  = "C:\Users\joseg\Documents\Tesis\Agent341200.mat";
 name = 'FINAL';
 
 %% Define the base directory and the episode directory
